@@ -1,12 +1,12 @@
 {
   "domain": "foxess_charger",
   "name": "FoxESS EV Charger",
-  "version": "2.0.0",
+  "codeowners": ["@ringaction"],
   "config_flow": true,
   "documentation": "https://github.com/ringaction/foxess_charger",
+  "integration_type": "device",
+  "iot_class": "local_polling",
   "issue_tracker": "https://github.com/ringaction/foxess_charger/issues",
   "requirements": [],
-  "dependencies": [],
-  "codeowners": [],
-  "iot_class": "local_polling"
+  "version": "3.0.0"
 }

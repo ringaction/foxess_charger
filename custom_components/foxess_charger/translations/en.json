@@ -1,0 +1,202 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FoxESS EV Charger",
+        "description": "Modbus TCP connection to the charger (port 502) or to an evcc Modbus proxy (e.g. port 1502). This integration only shows status and switches the work mode – it never starts, stops or limits charging.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave_id": "Modbus unit ID"
+        },
+        "data_description": {
+          "host": "IP address of the charger or of the evcc Modbus proxy"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave_id": "Modbus unit ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect or the device did not answer like a FoxESS charger."
+    },
+    "abort": {
+      "already_configured": "This charger is already configured.",
+      "reconfigure_successful": "Connection updated.",
+      "wrong_device": "That address answers with a different charger (serial number)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "connected": "Connected, waiting for start",
+          "starting": "Starting",
+          "charging": "Charging",
+          "paused": "Paused by vehicle",
+          "finished": "Finished",
+          "fault": "Fault",
+          "reserved": "Reserved",
+          "locked": "Locked",
+          "unknown": "Unknown"
+        }
+      },
+      "work_mode": {
+        "name": "Work mode",
+        "state": {
+          "controlled": "Controlled",
+          "plug_and_charge": "Plug & Charge",
+          "locked": "Locked",
+          "unknown": "Unknown"
+        }
+      },
+      "stop_reason": {
+        "name": "Last stop reason",
+        "state": {
+          "none": "None",
+          "command": "Stopped by command",
+          "time_completed": "Timed charging completed",
+          "s2_timeout": "S2 timeout",
+          "pause_timeout": "Pause timeout",
+          "emergency_stop": "Emergency stop",
+          "cp_abnormal": "Abnormal CP voltage",
+          "connector_abnormal": "Connector pulled abnormally",
+          "ac_contactor": "AC contactor fault",
+          "electronic_lock": "Electronic lock fault",
+          "card_reader": "Card reader fault",
+          "overcurrent": "Overcurrent",
+          "overvoltage": "Overvoltage",
+          "undervoltage": "Undervoltage",
+          "port_overtemperature": "Charging port over-temperature",
+          "leakage_current": "Leakage current",
+          "n_line_reversed": "N line reversed",
+          "frequency": "Abnormal frequency",
+          "stop_button": "Stop button pressed",
+          "circuit_breaker": "Circuit breaker fault",
+          "phase_loss": "Phase loss",
+          "pe_abnormal": "PE fault",
+          "external_meter": "External meter fault",
+          "ambient_overtemperature": "Ambient over-temperature",
+          "metering_chip": "Metering chip failure",
+          "access_control": "Access control failure",
+          "pbox_phase_switch": "Phase switch box fault",
+          "energy_reached": "Energy limit reached",
+          "unknown": "Unknown"
+        }
+      },
+      "cp_status": {
+        "name": "CP status",
+        "state": {
+          "fault": "CP fault",
+          "12v": "12 V – no vehicle",
+          "9v": "9 V – vehicle connected",
+          "6v": "6 V – vehicle ready",
+          "unknown": "Unknown"
+        }
+      },
+      "phase_sequence": {
+        "name": "Phase sequence",
+        "state": {
+          "three_phase": "Three-phase",
+          "l2": "L2 only",
+          "l3": "L3 only",
+          "reserved": "Reserved",
+          "unknown": "Unknown"
+        }
+      },
+      "power": {
+        "name": "Charging power"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "meter_energy": {
+        "name": "Meter energy"
+      },
+      "current_l1": {
+        "name": "Current L1"
+      },
+      "current_l2": {
+        "name": "Current L2"
+      },
+      "current_l3": {
+        "name": "Current L3"
+      },
+      "voltage_l1": {
+        "name": "Voltage L1"
+      },
+      "voltage_l2": {
+        "name": "Voltage L2"
+      },
+      "voltage_l3": {
+        "name": "Voltage L3"
+      },
+      "ambient_temperature": {
+        "name": "Internal temperature"
+      },
+      "port_temperature": {
+        "name": "Charging port temperature"
+      },
+      "max_current": {
+        "name": "Max supported current"
+      },
+      "max_power": {
+        "name": "Max supported power"
+      },
+      "fault_code": {
+        "name": "Fault code"
+      },
+      "alarm_code": {
+        "name": "Alarm code"
+      }
+    },
+    "binary_sensor": {
+      "plug_connected": {
+        "name": "Plug"
+      },
+      "charging": {
+        "name": "Charging"
+      },
+      "cable_lock": {
+        "name": "Cable lock"
+      },
+      "fault": {
+        "name": "Fault"
+      }
+    },
+    "select": {
+      "work_mode_select": {
+        "name": "Work mode",
+        "state": {
+          "controlled": "Controlled",
+          "plug_and_charge": "Plug & Charge"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Could not write the work mode: {error}"
+    },
+    "not_applied": {
+      "message": "The charger did not apply work mode {requested} (register now reads {actual})."
+    }
+  }
+}

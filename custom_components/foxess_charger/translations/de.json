@@ -1,0 +1,202 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FoxESS Wallbox",
+        "description": "Modbus-TCP-Verbindung zur Wallbox (Port 502) oder zum evcc-Modbus-Proxy (z. B. Port 1502). Die Integration zeigt nur den Status und schaltet die Betriebsart – sie startet, stoppt oder begrenzt das Laden nie.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave_id": "Modbus-Geräteadresse"
+        },
+        "data_description": {
+          "host": "IP-Adresse der Wallbox oder des evcc-Modbus-Proxys"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave_id": "Modbus-Geräteadresse"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung oder das Gerät antwortet nicht wie eine FoxESS-Wallbox."
+    },
+    "abort": {
+      "already_configured": "Diese Wallbox ist bereits eingerichtet.",
+      "reconfigure_successful": "Verbindung aktualisiert.",
+      "wrong_device": "Unter dieser Adresse antwortet eine andere Wallbox (Seriennummer)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Bereit (kein Fahrzeug)",
+          "connected": "Verbunden, wartet auf Start",
+          "starting": "Startet",
+          "charging": "Lädt",
+          "paused": "Pausiert (Fahrzeug)",
+          "finished": "Beendet",
+          "fault": "Störung",
+          "reserved": "Reserviert",
+          "locked": "Gesperrt",
+          "unknown": "Unbekannt"
+        }
+      },
+      "work_mode": {
+        "name": "Betriebsart",
+        "state": {
+          "controlled": "Controlled (Start per App/Karte)",
+          "plug_and_charge": "Plug & Charge",
+          "locked": "Gesperrt",
+          "unknown": "Unbekannt"
+        }
+      },
+      "stop_reason": {
+        "name": "Letzter Stoppgrund",
+        "state": {
+          "none": "Keiner",
+          "command": "Per Befehl gestoppt",
+          "time_completed": "Zeitladung beendet",
+          "s2_timeout": "S2-Zeitüberschreitung",
+          "pause_timeout": "Pausen-Zeitüberschreitung",
+          "emergency_stop": "Not-Aus",
+          "cp_abnormal": "CP-Spannung fehlerhaft",
+          "connector_abnormal": "Stecker fehlerhaft gezogen",
+          "ac_contactor": "AC-Schütz fehlerhaft",
+          "electronic_lock": "Verriegelung fehlerhaft",
+          "card_reader": "Kartenleser fehlerhaft",
+          "overcurrent": "Überstrom",
+          "overvoltage": "Überspannung",
+          "undervoltage": "Unterspannung",
+          "port_overtemperature": "Ladebuchse zu heiß",
+          "leakage_current": "Fehlerstrom",
+          "n_line_reversed": "N-Leiter vertauscht",
+          "frequency": "Frequenz fehlerhaft",
+          "stop_button": "Stopp-Taste gedrückt",
+          "circuit_breaker": "Leitungsschutz fehlerhaft",
+          "phase_loss": "Phasenausfall",
+          "pe_abnormal": "PE fehlerhaft",
+          "external_meter": "Externer Zähler fehlerhaft",
+          "ambient_overtemperature": "Umgebung zu heiß",
+          "metering_chip": "Messchip defekt",
+          "access_control": "Zugangskontrolle fehlerhaft",
+          "pbox_phase_switch": "Phasenumschaltbox fehlerhaft",
+          "energy_reached": "Energiemenge erreicht",
+          "unknown": "Unbekannt"
+        }
+      },
+      "cp_status": {
+        "name": "CP-Status",
+        "state": {
+          "fault": "CP-Fehler",
+          "12v": "12 V – kein Fahrzeug",
+          "9v": "9 V – Fahrzeug verbunden",
+          "6v": "6 V – Fahrzeug bereit",
+          "unknown": "Unbekannt"
+        }
+      },
+      "phase_sequence": {
+        "name": "Phasenfolge",
+        "state": {
+          "three_phase": "Dreiphasig",
+          "l2": "Nur L2",
+          "l3": "Nur L3",
+          "reserved": "Reserviert",
+          "unknown": "Unbekannt"
+        }
+      },
+      "power": {
+        "name": "Ladeleistung"
+      },
+      "session_energy": {
+        "name": "Energie Ladevorgang"
+      },
+      "meter_energy": {
+        "name": "Zählerstand"
+      },
+      "current_l1": {
+        "name": "Strom L1"
+      },
+      "current_l2": {
+        "name": "Strom L2"
+      },
+      "current_l3": {
+        "name": "Strom L3"
+      },
+      "voltage_l1": {
+        "name": "Spannung L1"
+      },
+      "voltage_l2": {
+        "name": "Spannung L2"
+      },
+      "voltage_l3": {
+        "name": "Spannung L3"
+      },
+      "ambient_temperature": {
+        "name": "Innentemperatur"
+      },
+      "port_temperature": {
+        "name": "Temperatur Ladebuchse"
+      },
+      "max_current": {
+        "name": "Max. Strom (Gerät)"
+      },
+      "max_power": {
+        "name": "Max. Leistung (Gerät)"
+      },
+      "fault_code": {
+        "name": "Fehlercode"
+      },
+      "alarm_code": {
+        "name": "Alarmcode"
+      }
+    },
+    "binary_sensor": {
+      "plug_connected": {
+        "name": "Stecker"
+      },
+      "charging": {
+        "name": "Lädt"
+      },
+      "cable_lock": {
+        "name": "Kabelverriegelung"
+      },
+      "fault": {
+        "name": "Störung"
+      }
+    },
+    "select": {
+      "work_mode_select": {
+        "name": "Betriebsart",
+        "state": {
+          "controlled": "Controlled (Start per App/Karte)",
+          "plug_and_charge": "Plug & Charge"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Betriebsart konnte nicht geschrieben werden: {error}"
+    },
+    "not_applied": {
+      "message": "Die Wallbox hat die Betriebsart {requested} nicht übernommen (Register liest jetzt {actual})."
+    }
+  }
+}
