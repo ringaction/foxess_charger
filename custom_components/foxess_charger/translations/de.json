@@ -200,6 +200,9 @@
     },
     "write_rejected": {
       "message": "Die Wallbox hat die Änderung abgelehnt. In der Fox-App muss die Steuerung auf \"ModbusTCP\" stehen (nicht \"FoxCloud\")."
+    },
+    "plug_connected": {
+      "message": "Die Wallbox ändert die Betriebsart nur, wenn kein Fahrzeug angesteckt ist. Bitte Kabel abziehen und erneut versuchen."
     }
   }
 }

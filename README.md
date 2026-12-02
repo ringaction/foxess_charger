@@ -12,6 +12,7 @@ Custom integration for FoxESS EV chargers (A011 / A022 / A7300 series) via **Mod
 
 1. **Fox app → control source = `ModbusTCP`.**
    While the charger is set to *FoxCloud*, it answers *every* Modbus write with exception `0x03` (illegal data value). Reading works in both modes.
+   Even with ModbusTCP the **work mode can only be changed while no vehicle is plugged in** (same restriction as in the Fox app; also exception `0x03`).
 2. **Only one Modbus client.** The charger accepts a single Modbus TCP connection. If evcc already talks to the charger, enable evcc's Modbus proxy and point this integration at the proxy instead of the charger:
 
    ```yaml

@@ -200,6 +200,9 @@
     },
     "write_rejected": {
       "message": "The charger rejected the change. In the Fox app the control source must be set to \"ModbusTCP\" (not \"FoxCloud\")."
+    },
+    "plug_connected": {
+      "message": "The charger only changes the work mode while no vehicle is plugged in. Unplug the cable and try again."
     }
   }
 }

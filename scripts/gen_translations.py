@@ -114,6 +114,7 @@ ui = {
         "select": "Work mode",
         "write_failed": "Could not write the work mode: {error}",
         "not_applied": "The charger did not apply work mode {requested} (register now reads {actual}).",
+        "plug_connected": "The charger only changes the work mode while no vehicle is plugged in. Unplug the cable and try again.",
         "write_rejected": "The charger rejected the change. In the Fox app the control source must be set to \"ModbusTCP\" (not \"FoxCloud\").",
     },
     "de": {
@@ -130,6 +131,7 @@ ui = {
         "select": "Betriebsart",
         "write_failed": "Betriebsart konnte nicht geschrieben werden: {error}",
         "not_applied": "Die Wallbox hat die Betriebsart {requested} nicht übernommen (Register liest jetzt {actual}).",
+        "plug_connected": "Die Wallbox ändert die Betriebsart nur, wenn kein Fahrzeug angesteckt ist. Bitte Kabel abziehen und erneut versuchen.",
         "write_rejected": "Die Wallbox hat die Änderung abgelehnt. In der Fox-App muss die Steuerung auf \"ModbusTCP\" stehen (nicht \"FoxCloud\").",
     },
 }
@@ -168,7 +170,8 @@ def build(lang: str) -> dict:
         },
         "exceptions": {"write_failed": {"message": t["write_failed"]},
                        "not_applied": {"message": t["not_applied"]},
-                       "write_rejected": {"message": t["write_rejected"]}},
+                       "write_rejected": {"message": t["write_rejected"]},
+                       "plug_connected": {"message": t["plug_connected"]}},
     }
 
 
