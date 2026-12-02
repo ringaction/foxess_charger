@@ -52,11 +52,12 @@ class FoxESSWorkModeSelect(FoxESSEntity, SelectEntity):
             await asyncio.sleep(VERIFY_DELAY)
             actual = (await client.read_registers(REG_WORK_MODE, 1))[0]
         except FoxESSModbusException as err:
-            # Observed on A011KP1 FW 1.9: the charger rejects the work mode with
-            # "illegal data value" while a vehicle is plugged in (same as the Fox app).
-            if err.code == 0x03 and self.coordinator.data.get("cc_status") == 1:
+            # Observed on A011KP1 FW 1.9: every write is answered with exception 0x03
+            # ("illegal data value") while the control source in the Fox app is
+            # "FoxCloud". It has to be set to "ModbusTCP".
+            if err.code == 0x03:
                 raise HomeAssistantError(
-                    translation_domain=DOMAIN, translation_key="plug_connected"
+                    translation_domain=DOMAIN, translation_key="write_rejected"
                 ) from err
             raise HomeAssistantError(
                 translation_domain=DOMAIN,

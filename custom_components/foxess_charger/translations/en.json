@@ -198,8 +198,8 @@
     "not_applied": {
       "message": "The charger did not apply work mode {requested} (register now reads {actual})."
     },
-    "plug_connected": {
-      "message": "The charger only accepts a work mode change while no vehicle is plugged in. Unplug the cable and try again."
+    "write_rejected": {
+      "message": "The charger rejected the change. In the Fox app the control source must be set to \"ModbusTCP\" (not \"FoxCloud\")."
     }
   }
 }
