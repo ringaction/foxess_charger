@@ -197,6 +197,9 @@
     },
     "not_applied": {
       "message": "Die Wallbox hat die Betriebsart {requested} nicht übernommen (Register liest jetzt {actual})."
+    },
+    "plug_connected": {
+      "message": "Die Wallbox ändert die Betriebsart nur, wenn kein Fahrzeug angesteckt ist. Bitte Kabel abziehen und erneut versuchen."
     }
   }
 }

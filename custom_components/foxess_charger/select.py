@@ -12,7 +12,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .const import DOMAIN, REG_WORK_MODE, WORK_MODE_OPTIONS
 from .coordinator import FoxESSConfigEntry
 from .entity import FoxESSEntity
-from .modbus_client import FoxESSModbusError
+from .modbus_client import FoxESSModbusError, FoxESSModbusException
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -51,6 +51,18 @@ class FoxESSWorkModeSelect(FoxESSEntity, SelectEntity):
             await client.write_register(REG_WORK_MODE, value)
             await asyncio.sleep(VERIFY_DELAY)
             actual = (await client.read_registers(REG_WORK_MODE, 1))[0]
+        except FoxESSModbusException as err:
+            # Observed on A011KP1 FW 1.9: the charger rejects the work mode with
+            # "illegal data value" while a vehicle is plugged in (same as the Fox app).
+            if err.code == 0x03 and self.coordinator.data.get("cc_status") == 1:
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN, translation_key="plug_connected"
+                ) from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="write_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
         except FoxESSModbusError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,

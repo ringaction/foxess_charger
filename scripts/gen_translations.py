@@ -114,6 +114,7 @@ ui = {
         "select": "Work mode",
         "write_failed": "Could not write the work mode: {error}",
         "not_applied": "The charger did not apply work mode {requested} (register now reads {actual}).",
+        "plug_connected": "The charger only accepts a work mode change while no vehicle is plugged in. Unplug the cable and try again.",
     },
     "de": {
         "user_title": "FoxESS Wallbox",
@@ -129,6 +130,7 @@ ui = {
         "select": "Betriebsart",
         "write_failed": "Betriebsart konnte nicht geschrieben werden: {error}",
         "not_applied": "Die Wallbox hat die Betriebsart {requested} nicht übernommen (Register liest jetzt {actual}).",
+        "plug_connected": "Die Wallbox ändert die Betriebsart nur, wenn kein Fahrzeug angesteckt ist. Bitte Kabel abziehen und erneut versuchen.",
     },
 }
 
@@ -165,7 +167,8 @@ def build(lang: str) -> dict:
             }},
         },
         "exceptions": {"write_failed": {"message": t["write_failed"]},
-                       "not_applied": {"message": t["not_applied"]}},
+                       "not_applied": {"message": t["not_applied"]},
+                       "plug_connected": {"message": t["plug_connected"]}},
     }
 
 
